@@ -1,6 +1,6 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
-const RESUME_PDF_PATH = './Sameer_Kassim_Resume.pdf';
+const RESUME_PDF_PATH = '/Sameer_Kassim_Resume.pdf';
 const RESUME_FILENAME = 'Sameer_Kassim_Resume.pdf';
 
 export default function Resume() {
