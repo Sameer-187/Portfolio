@@ -8,18 +8,18 @@ const PROJECTS = [
       'An AI-based plastic pollution detection and removal framework. A project concept and prototype focused on detecting and mapping plastic pollution using artificial intelligence techniques.',
     tags: ['Python', 'AI / ML', 'Computer Vision'],
     emoji: '🌊',
-    bannerGradient: 'linear-gradient(135deg, #064e3b, #0d9488)',
+    bannerGradient: 'linear-gradient(135deg, #055073, #58d1ec)',
     github: '#', // TODO: Replace with actual GitHub URL
     demo: null,
   },
   {
-    id: 'steppoints',
-    title: 'StepPoints',
+    id: 'tracebite',
+    title: 'TraceBite',
     description:
-      'A step-tracking and rewards application that encourages users to stay active by earning points for their daily steps.',
-    tags: ['Mobile App', 'Health & Fitness', 'Gamification'],
-    emoji: '👟',
-    bannerGradient: 'linear-gradient(135deg, #4c1d95, #7c3aed)',
+      'A food traceability platform that tracks products from farm to market, ensuring transparency, authenticity, and accountability throughout the supply chain.',
+    tags: ['Mobile App', 'Health', 'Tracking'],
+    emoji: '🥭',
+    bannerGradient: 'linear-gradient(135deg, #0c3707c1, #1dcf2fba)',
     github: '#', // TODO: Replace with actual GitHub URL
     demo: null,
   },
@@ -32,6 +32,17 @@ const PROJECTS = [
     emoji: '🚀',
     bannerGradient: 'linear-gradient(135deg, #1e3a5f, #3b82f6)',
     github: 'https://github.com/Sameer-187',
+    demo: null,
+  },
+  {
+    id: 'routeresilience',
+    title: 'RouteResilience',
+    description:
+      'A project to heal maps and predict roads and routes',
+    tags: ['Navigation', 'tracking'],
+    emoji: '📍',
+    bannerGradient: 'linear-gradient(135deg, #5a0d19, #e60f0f)',
+    github: '#',
     demo: null,
   },
 ];
