@@ -7,7 +7,7 @@ const PROJECTS = [
     number: '01',
     title: 'EcoSweep',
     category: 'AI & Sustainability',
-    status: 'Concept & Prototype',
+    status: 'Concept',
     description:
       'An AI-based plastic pollution detection and removal framework. A project concept and prototype focused on detecting and mapping plastic pollution using artificial intelligence techniques.',
     tags: ['Python', 'AI / ML', 'Computer Vision'],
@@ -24,7 +24,7 @@ const PROJECTS = [
     status: 'Platform Concept',
     description:
       'A food traceability platform that tracks products from farm to market, ensuring transparency, authenticity, and accountability throughout the supply chain.',
-    tags: ['Mobile App', 'Health', 'Tracking'],
+    tags: ['Food', 'Health', 'Tracking'],
     github: 'https://github.com/Sameer-187/Tracebite-food-transparency',
     demo: null,
     accent: 'var(--warm-coral)',
@@ -38,7 +38,7 @@ const PROJECTS = [
     status: 'Live Project',
     description:
       'This responsive developer portfolio built with React.js and Vite, designed for static deployment on AWS S3 and CloudFront.',
-    tags: ['React.js', 'Vite', 'AWS S3', 'CloudFront'],
+    tags: ['React.js', 'Vite', 'AWS', 'CloudFront'],
     github: 'https://github.com/Sameer-187/Portfolio',
     demo: null,
     accent: 'var(--sunset-orange)',
@@ -51,8 +51,8 @@ const PROJECTS = [
     category: 'Navigation',
     status: 'In Exploration',
     description:
-      'A project to heal maps and predict roads and routes',
-    tags: ['Navigation', 'Tracking'],
+      'An AI-powered system that analyzes road networks to detect vulnerabilities, identify broken connections, and suggest resilient alternative routes.',
+    tags: ['Navigation', 'Tracking', 'Maps'],
     github: null, // TODO: Add RouteResilience repository URL when public
     demo: null,
     accent: 'var(--dusty-rose)',
