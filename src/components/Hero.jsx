@@ -149,34 +149,38 @@ export default function Hero() {
         </div>
 
         <div className="hero-portrait-wrap">
-          <div className="hero-portrait-aura" aria-hidden="true" />
-          <div className="hero-portrait-shadow" aria-hidden="true" />
-          <div ref={parallaxRef} className="hero-portrait-parallax">
-            <div className="hero-portrait-float">
-              <div className="hero-portrait-figure">
-                {PROFILE_IMAGE ? (
-                  <img
-                    src={PROFILE_IMAGE}
-                    alt="Sameer S"
-                    width="1139"
-                    height="1381"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="hero-portrait-img"
-                  />
-                ) : (
-                  <div
-                    className="hero-portrait-placeholder"
-                    role="img"
-                    aria-label="Profile portrait placeholder for Sameer S"
-                  >
-                    <span className="portrait-initials">SS</span>
-                    <span className="portrait-hint">src/assets/profile.png</span>
-                  </div>
-                )}
+          <div className="hero-portrait-stage">
+            <div className="hero-portrait-aura" aria-hidden="true" />
+            <div className="hero-portrait-shadow" aria-hidden="true" />
+            <div ref={parallaxRef} className="hero-portrait-parallax">
+              <div className="hero-portrait-float">
+                <div className="hero-portrait-figure">
+                  {PROFILE_IMAGE ? (
+                    <img
+                      src={PROFILE_IMAGE}
+                      alt="Sameer S"
+                      width="1139"
+                      height="1381"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="hero-portrait-img"
+                    />
+                  ) : (
+                    <div
+                      className="hero-portrait-placeholder"
+                      role="img"
+                      aria-label="Profile portrait placeholder for Sameer S"
+                    >
+                      <span className="portrait-initials">SS</span>
+                      <span className="portrait-hint">src/assets/profile.png</span>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
+
+          <p className="hero-portrait-tagline">One Sun. One Moon. One Sameer.</p>
         </div>
       </div>
 

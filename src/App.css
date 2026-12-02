@@ -223,9 +223,28 @@
   z-index: 1;
   justify-self: end;
   align-self: center;
-  width: clamp(19rem, 33vw, 27.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(16rem, 26vw, 22rem);
+}
+
+.hero-portrait-stage {
+  position: relative;
+  width: 100%;
   perspective: 1000px;
   pointer-events: none;
+}
+
+.hero-portrait-tagline {
+  margin-top: 0.375rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.875rem, 0.78rem + 0.35vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--peach);
+  text-shadow: 0 2px 14px rgba(21, 27, 43, 0.55);
 }
 
 .hero-portrait-aura {
@@ -366,7 +385,7 @@
 
   .hero-portrait-wrap {
     justify-self: center;
-    width: clamp(14.5rem, 58vw, 20rem);
+    width: clamp(12.5rem, 48vw, 17rem);
   }
 }
 
