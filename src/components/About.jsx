@@ -1,22 +1,32 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
+const ABOUT_FACTS = [
+  { label: 'Academic Stage', value: '2nd Year', note: 'B.E. CSE (AI & ML)' },
+  { label: 'Institution', value: 'Sri Sairam', note: 'Engineering College' },
+  { label: 'Core Focus', value: 'AI & ML', note: 'Applied Intelligence' },
+  { label: 'Exploration', value: 'AWS & React', note: 'Cloud & Web Craft' },
+];
+
 export default function About() {
   const [ref, isVisible] = useScrollReveal();
 
   return (
-    <section id="about" className="section about" aria-label="About me">
+    <section id="about" className="section about" tabIndex={-1} aria-label="About me">
       <div className="container">
-        <div className="section-header">
+        <div className="section-intro">
+          <p className="section-kicker">01 — Golden Hour</p>
           <h2 className="section-title">About Me</h2>
-          <p className="section-subtitle">Get to know me a little better</p>
+          <p className="section-lead">
+            Where curiosity meets practical engineering.
+          </p>
         </div>
 
         <div
           ref={ref}
-          className={`about-content fade-in${isVisible ? ' visible' : ''}`}
+          className={`about-layout reveal${isVisible ? ' is-visible' : ''}`}
         >
-          <div className="about-text">
-            <p>
+          <div className="about-narrative">
+            <p className="about-lead">
               I&apos;m <strong>Sameer</strong>, a second-year B.E. Computer
               Science and Engineering (AI &amp; ML) student at{' '}
               <strong>Sri Sairam Engineering College</strong>. I&apos;m driven
@@ -36,28 +46,17 @@ export default function About() {
             </p>
           </div>
 
-          <div className="about-highlights stagger">
-            <div className="highlight-card fade-in visible">
-              <div className="highlight-icon" aria-hidden="true">🎓</div>
-              <div className="highlight-value">2nd Year</div>
-              <div className="highlight-label">B.E. CSE (AI &amp; ML)</div>
-            </div>
-            <div className="highlight-card fade-in visible">
-              <div className="highlight-icon" aria-hidden="true">🤖</div>
-              <div className="highlight-value">AI &amp; ML</div>
-              <div className="highlight-label">Specialization</div>
-            </div>
-            <div className="highlight-card fade-in visible">
-              <div className="highlight-icon" aria-hidden="true">☁️</div>
-              <div className="highlight-value">AWS</div>
-              <div className="highlight-label">Cloud Learning</div>
-            </div>
-            <div className="highlight-card fade-in visible">
-              <div className="highlight-icon" aria-hidden="true">💻</div>
-              <div className="highlight-value">React</div>
-              <div className="highlight-label">Web Development</div>
-            </div>
-          </div>
+          <dl className="about-ledger">
+            {ABOUT_FACTS.map((fact) => (
+              <div key={fact.label} className="ledger-row">
+                <dt className="ledger-label">{fact.label}</dt>
+                <dd className="ledger-detail">
+                  <span className="ledger-value">{fact.value}</span>
+                  <span className="ledger-note">{fact.note}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

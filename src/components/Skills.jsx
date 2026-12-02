@@ -1,25 +1,41 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
-const SKILL_CATEGORIES = [
+const SKILL_GROUPS = [
   {
-    icon: '⌨️',
+    index: '01',
     title: 'Programming',
-    skills: ['Python', 'C'],
+    subtitle: 'Foundations & problem solving',
+    items: [
+      { name: 'Python', level: 'Intermediate', steps: 2 },
+      { name: 'C', level: 'Beginner', steps: 1 },
+    ],
   },
   {
-    icon: '🌐',
+    index: '02',
     title: 'Web Development',
-    skills: ['HTML', 'CSS', 'JavaScript', 'React.js'],
+    subtitle: 'Interfaces & client architecture',
+    items: [
+      { name: 'HTML' },
+      { name: 'CSS' },
+      { name: 'JavaScript' },
+      { name: 'React.js' },
+    ],
   },
   {
-    icon: '☁️',
+    index: '03',
     title: 'Cloud',
-    skills: ['AWS'],
+    subtitle: 'Deployment & infrastructure learning',
+    items: [{ name: 'AWS' }],
   },
   {
-    icon: '🛠️',
+    index: '04',
     title: 'Tools',
-    skills: ['Git', 'GitHub', 'VS Code'],
+    subtitle: 'Version control & environment',
+    items: [
+      { name: 'Git' },
+      { name: 'GitHub' },
+      { name: 'VS Code' },
+    ],
   },
 ];
 
@@ -27,33 +43,53 @@ export default function Skills() {
   const [ref, isVisible] = useScrollReveal();
 
   return (
-    <section id="skills" className="section" aria-label="Technical skills">
+    <section id="skills" className="section skills" tabIndex={-1} aria-label="Technical skills">
       <div className="container">
-        <div className="section-header">
+        <div className="section-intro">
+          <p className="section-kicker">02 — Late Afternoon Light</p>
           <h2 className="section-title">Technical Skills</h2>
-          <p className="section-subtitle">Technologies I&apos;ve been working with</p>
+          <p className="section-lead">
+            Languages, web technologies, and tools I&apos;ve been working with.
+          </p>
         </div>
 
         <div
           ref={ref}
-          className={`skills-grid stagger${isVisible ? '' : ''}`}
+          className={`skills-editorial reveal${isVisible ? ' is-visible' : ''}`}
         >
-          {SKILL_CATEGORIES.map((category) => (
-            <div
-              key={category.title}
-              className={`skill-category fade-in${isVisible ? ' visible' : ''}`}
-            >
-              <div className="skill-category-icon" aria-hidden="true">
-                {category.icon}
+          {SKILL_GROUPS.map((group) => (
+            <div key={group.title} className="skill-band">
+              <div className="skill-band-meta">
+                <span className="skill-band-index">{group.index}</span>
+                <div>
+                  <h3 className="skill-band-title">{group.title}</h3>
+                  <p className="skill-band-subtitle">{group.subtitle}</p>
+                </div>
               </div>
-              <h3 className="skill-category-title">{category.title}</h3>
-              <div className="skill-items">
-                {category.skills.map((skill) => (
-                  <span key={skill} className="skill-tag">
-                    {skill}
-                  </span>
+
+              <ul className="skill-band-items">
+                {group.items.map((item) => (
+                  <li key={item.name} className="skill-entry">
+                    <span className="skill-entry-name">{item.name}</span>
+                    {item.level && (
+                      <span className="skill-proficiency">
+                        <span className="skill-level-text">{item.level}</span>
+                        <span
+                          className="skill-bars"
+                          aria-hidden="true"
+                        >
+                          {[1, 2, 3].map((step) => (
+                            <span
+                              key={step}
+                              className={`skill-bar${step <= item.steps ? ' filled' : ''}`}
+                            />
+                          ))}
+                        </span>
+                      </span>
+                    )}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

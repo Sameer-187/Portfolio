@@ -1,13 +1,15 @@
-export default function Footer() {
-  const year = new Date().getFullYear();
+const CURRENT_YEAR = new Date().getFullYear();
 
+export default function Footer() {
   return (
-    <footer className="footer" role="contentinfo">
-      <div className="container">
-        <p>
-          &copy; {year} Sameer. Built with{' '}
-          <span className="heart" aria-label="love">♥</span> using React &amp; Vite.
+    <footer className="site-footer" role="contentinfo">
+      <div className="container footer-inner">
+        <p className="footer-copy">
+          &copy; {CURRENT_YEAR} Sameer S. Crafted with React &amp; Vite.
         </p>
+        <a href="#hero" className="footer-top-link">
+          Back to golden hour &uarr;
+        </a>
       </div>
     </footer>
   );

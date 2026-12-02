@@ -1,49 +1,62 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { ArrowUpRightIcon, GitHubIcon } from './Icons';
 
 const PROJECTS = [
   {
     id: 'ecosweep',
+    number: '01',
     title: 'EcoSweep',
+    category: 'AI & Sustainability',
+    status: 'Concept & Prototype',
     description:
       'An AI-based plastic pollution detection and removal framework. A project concept and prototype focused on detecting and mapping plastic pollution using artificial intelligence techniques.',
     tags: ['Python', 'AI / ML', 'Computer Vision'],
-    emoji: '🌊',
-    bannerGradient: 'linear-gradient(135deg, #055073, #58d1ec)',
-    github: '#', // TODO: Replace with actual GitHub URL
+    github: null, // TODO: Add EcoSweep repository URL when public
     demo: null,
+    accent: 'var(--golden-yellow)',
+    span: 'wide',
   },
   {
     id: 'tracebite',
+    number: '02',
     title: 'TraceBite',
+    category: 'Supply Chain',
+    status: 'Platform Concept',
     description:
       'A food traceability platform that tracks products from farm to market, ensuring transparency, authenticity, and accountability throughout the supply chain.',
     tags: ['Mobile App', 'Health', 'Tracking'],
-    emoji: '🥭',
-    bannerGradient: 'linear-gradient(135deg, #0c3707c1, #1dcf2fba)',
-    github: '#', // TODO: Replace with actual GitHub URL
+    github: null, // TODO: Add TraceBite repository URL when public
     demo: null,
+    accent: 'var(--warm-coral)',
+    span: 'narrow',
   },
   {
     id: 'portfolio',
+    number: '03',
     title: 'Personal Portfolio',
+    category: 'Web Engineering',
+    status: 'Live Project',
     description:
       'This responsive developer portfolio built with React.js and Vite, designed for static deployment on AWS S3 and CloudFront.',
     tags: ['React.js', 'Vite', 'AWS S3', 'CloudFront'],
-    emoji: '🚀',
-    bannerGradient: 'linear-gradient(135deg, #1e3a5f, #3b82f6)',
     github: 'https://github.com/Sameer-187',
     demo: null,
+    accent: 'var(--sunset-orange)',
+    span: 'narrow',
   },
   {
     id: 'routeresilience',
+    number: '04',
     title: 'RouteResilience',
+    category: 'Navigation',
+    status: 'In Exploration',
     description:
       'A project to heal maps and predict roads and routes',
-    tags: ['Navigation', 'tracking'],
-    emoji: '📍',
-    bannerGradient: 'linear-gradient(135deg, #5a0d19, #e60f0f)',
-    github: '#',
+    tags: ['Navigation', 'Tracking'],
+    github: null, // TODO: Add RouteResilience repository URL when public
     demo: null,
+    accent: 'var(--dusty-rose)',
+    span: 'wide',
   },
 ];
 
@@ -51,63 +64,77 @@ export default function Projects() {
   const [ref, isVisible] = useScrollReveal();
 
   return (
-    <section id="projects" className="section projects" aria-label="Projects">
+    <section id="projects" className="section projects" tabIndex={-1} aria-label="Projects">
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Projects</h2>
-          <p className="section-subtitle">Some things I&apos;ve built and worked on</p>
+        <div className="section-intro">
+          <p className="section-kicker">03 — Descending Sun</p>
+          <h2 className="section-title">Selected Projects</h2>
+          <p className="section-lead">
+            Concepts, prototypes, and builds exploring AI, traceability,
+            resilient mapping, and the web.
+          </p>
         </div>
 
-        <div ref={ref} className="projects-grid stagger">
+        <div
+          ref={ref}
+          className={`projects-editorial reveal${isVisible ? ' is-visible' : ''}`}
+        >
           {PROJECTS.map((project) => (
             <article
               key={project.id}
-              className={`project-card fade-in${isVisible ? ' visible' : ''}`}
+              className={`project-tile project-tile--${project.span}`}
+              style={{ '--tile-accent': project.accent }}
             >
-              <div
-                className="project-banner"
-                style={{ background: project.bannerGradient }}
-                aria-hidden="true"
-              >
-                {project.emoji}
+              <div className="project-tile-top">
+                <span className="project-number">{project.number}</span>
+                <span className="project-meta">
+                  {project.category} · {project.status}
+                </span>
               </div>
 
-              <div className="project-body">
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-description">{project.description}</p>
+              <h3 className="project-tile-title">{project.title}</h3>
 
-                <div className="project-tags">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="project-tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+              <p className="project-tile-desc">{project.description}</p>
 
-                <div className="project-links">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      className="project-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} — GitHub repository`}
-                    >
-                      ↗ GitHub
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      className="project-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} — Live demo`}
-                    >
-                      ↗ Live Demo
-                    </a>
-                  )}
-                </div>
+              <ul className="project-tile-tags" aria-label="Technologies used">
+                {project.tags.map((tag) => (
+                  <li key={tag} className="project-tag-pill">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="project-tile-footer">
+                {project.github ? (
+                  <a
+                    href={project.github}
+                    className="project-ext-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} on GitHub`}
+                  >
+                    <GitHubIcon />
+                    <span>View on GitHub</span>
+                    <ArrowUpRightIcon className="link-arrow" />
+                  </a>
+                ) : (
+                  <span className="project-status-note">
+                    Repository coming soon
+                  </span>
+                )}
+
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    className="project-ext-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} live demo`}
+                  >
+                    <span>Live Demo</span>
+                    <ArrowUpRightIcon className="link-arrow" />
+                  </a>
+                )}
               </div>
             </article>
           ))}

@@ -1,16 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Custom hook that observes an element and returns whether it's visible
- * in the viewport. Used for scroll-triggered fade-in animations.
+ * Observes an element entering the viewport for subtle reveal transitions.
+ * Immediately reveals when prefers-reduced-motion is active.
  */
-export function useScrollReveal(options = {}) {
+export function useScrollReveal({
+  threshold = 0.12,
+  rootMargin = '0px 0px -32px 0px',
+} = {}) {
   const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
 
   useEffect(() => {
+    if (isVisible) return;
     const element = ref.current;
-    if (!element) return;
+    if (!element || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -19,12 +29,12 @@ export function useScrollReveal(options = {}) {
           observer.unobserve(element);
         }
       },
-      { threshold: 0.1, ...options }
+      { threshold, rootMargin }
     );
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [isVisible, threshold, rootMargin]);
 
   return [ref, isVisible];
 }

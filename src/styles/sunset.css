@@ -1,0 +1,394 @@
+/* ===== Persistent Sunset-to-Night Environment ===== */
+.sunset-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--night-navy);
+  --p: 0;
+}
+
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+/* Stage 4: Night (Deep navy & evening blue) */
+.sky-night {
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    #151B2B 0%,
+    #1A2134 55%,
+    #252D42 100%
+  );
+}
+
+/* Stars layer sits above Night sky and fades in during Twilight -> Night */
+.sunset-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Stage 3: Twilight (Evening blue, twilight purple, dusty rose) */
+.sky-twilight {
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    #252D42 0%,
+    #3E384F 34%,
+    #574B60 62%,
+    #8F5B68 84%,
+    #C86B73 100%
+  );
+}
+
+/* Stage 2: Sunset (Twilight plum -> dusty rose -> warm coral -> sunset orange) */
+.sky-sunset {
+  z-index: 4;
+  background: linear-gradient(
+    180deg,
+    #302133 0%,
+    #6A3B4D 28%,
+    #C86B73 54%,
+    #F4845F 78%,
+    #FF7043 100%
+  );
+}
+
+/* Stage 1: Golden Hour (Warm dusk overhead -> coral -> peach -> golden horizon) */
+.sky-golden {
+  z-index: 5;
+  background: linear-gradient(
+    180deg,
+    #33202B 0%,
+    #773A3F 26%,
+    #C86B73 48%,
+    #F4845F 68%,
+    #F6BD9B 86%,
+    #FFC857 100%
+  );
+}
+
+/* Gentle atmospheric vignette keeps cream typography legible over bright golden-hour tones */
+.sky-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background:
+    radial-gradient(ellipse 75% 70% at 22% 38%, rgba(21, 27, 43, 0.42) 0%, transparent 68%),
+    linear-gradient(180deg, rgba(21, 27, 43, 0.24) 0%, transparent 28%, rgba(21, 27, 43, 0.22) 100%);
+}
+
+/* ===== THE ONE PERSISTENT SUN ===== */
+.sunset-sun-track {
+  position: absolute;
+  inset-block-start: clamp(4.5rem, 15vh, 9.5rem);
+  inset-inline-end: clamp(1.25rem, 11vw, 9.5rem);
+  z-index: 7;
+  width: clamp(8.5rem, 16vw, 14.5rem);
+  height: clamp(8.5rem, 16vw, 14.5rem);
+}
+
+.sunset-sun {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+.sunset-sun-halo {
+  position: absolute;
+  inset: -115%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 200, 87, 0.48) 0%,
+    rgba(255, 112, 67, 0.24) 36%,
+    rgba(244, 132, 95, 0.08) 62%,
+    transparent 74%
+  );
+}
+
+.sunset-sun-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 42% 38%,
+    #FFF3E6 0%,
+    #FFC857 48%,
+    #FF7043 100%
+  );
+  box-shadow:
+    0 0 42px rgba(255, 200, 87, 0.45),
+    0 0 96px rgba(255, 112, 67, 0.3);
+}
+
+/* Fades in as the sun nears the horizon so its disc deepens from golden to fiery ember */
+.sunset-sun-ember {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 45% 42%,
+    #FFC857 0%,
+    #FF7043 46%,
+    #C86B73 100%
+  );
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Warm horizon light band */
+.sunset-horizon-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10vh;
+  height: 36vh;
+  z-index: 7;
+  background: radial-gradient(
+    ellipse 70% 60% at 78% 85%,
+    rgba(255, 200, 87, 0.32) 0%,
+    rgba(255, 112, 67, 0.22) 38%,
+    rgba(200, 107, 115, 0.1) 66%,
+    transparent 85%
+  );
+  will-change: opacity;
+}
+
+/* ===== Horizon Silhouettes (sit in front of the setting sun) ===== */
+.sunset-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(7.5rem, 23vh, 14.5rem);
+  z-index: 8;
+}
+
+.sunset-horizon svg {
+  position: absolute;
+  left: -2%;
+  width: 104%;
+  bottom: 0;
+  display: block;
+}
+
+.horizon-ridge-far {
+  height: 100%;
+  fill: #242134;
+  opacity: 0.72;
+}
+
+.horizon-ridge-near {
+  height: 78%;
+  fill: #151B2B;
+}
+
+/* Mobile sun scaling & positioning */
+@media (max-width: 768px) {
+  .sunset-sun-track {
+    inset-block-start: clamp(4.75rem, 10vh, 6rem);
+    inset-inline-end: clamp(1.25rem, 7vw, 2.5rem);
+    width: clamp(5.75rem, 24vw, 8.25rem);
+    height: clamp(5.75rem, 24vw, 8.25rem);
+  }
+
+  .sunset-horizon {
+    height: clamp(6rem, 18vh, 9.5rem);
+  }
+}
+
+/* ===== Native CSS Scroll-Driven Timeline (Compositor Thread) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes sun-descent {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 1;
+      }
+      35% {
+        transform: translate3d(-4vw, 27vh, 0) scale(0.96);
+        opacity: 1;
+      }
+      62% {
+        transform: translate3d(-7vw, 54vh, 0) scale(0.9);
+        opacity: 0.96;
+      }
+      73% {
+        transform: translate3d(-8vw, 66vh, 0) scale(0.86);
+        opacity: 0;
+      }
+      100% {
+        transform: translate3d(-8vw, 68vh, 0) scale(0.86);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sun-ember-shift {
+      0%, 16% {
+        opacity: 0;
+      }
+      58%, 100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes sky-golden-fade {
+      0%, 10% {
+        opacity: 1;
+      }
+      38%, 100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes sky-sunset-fade {
+      0%, 34% {
+        opacity: 1;
+      }
+      64%, 100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes sky-twilight-fade {
+      0%, 60% {
+        opacity: 1;
+      }
+      88%, 100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes stars-emerge {
+      0%, 54% {
+        opacity: 0;
+      }
+      85%, 100% {
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes horizon-glow-fade {
+      0%, 46% {
+        opacity: 1;
+      }
+      78%, 100% {
+        opacity: 0;
+      }
+    }
+
+    .sunset-sun {
+      animation: sun-descent linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+
+    .sunset-sun-ember {
+      animation: sun-ember-shift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+
+    .sky-golden {
+      animation: sky-golden-fade linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+
+    .sky-sunset {
+      animation: sky-sunset-fade linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+
+    .sky-twilight {
+      animation: sky-twilight-fade linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+
+    .sunset-stars {
+      animation: stars-emerge linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+
+    .sunset-horizon-glow {
+      animation: horizon-glow-fade linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+/* ===== JS Scroll Fallback for Engines Without Scroll-Timeline ===== */
+.sunset-backdrop.sunset-js-fallback .sky-golden {
+  opacity: clamp(0, 1 - (var(--p) - 0.1) / 0.28, 1);
+}
+
+.sunset-backdrop.sunset-js-fallback .sky-sunset {
+  opacity: clamp(0, 1 - (var(--p) - 0.34) / 0.3, 1);
+}
+
+.sunset-backdrop.sunset-js-fallback .sky-twilight {
+  opacity: clamp(0, 1 - (var(--p) - 0.6) / 0.28, 1);
+}
+
+.sunset-backdrop.sunset-js-fallback .sunset-stars {
+  opacity: clamp(0, (var(--p) - 0.54) / 0.31, 0.9);
+}
+
+.sunset-backdrop.sunset-js-fallback .sunset-horizon-glow {
+  opacity: clamp(0, 1 - (var(--p) - 0.46) / 0.32, 1);
+}
+
+.sunset-backdrop.sunset-js-fallback .sunset-sun {
+  --sun-t: clamp(0, var(--p) / 0.73, 1);
+  transform:
+    translate3d(calc(var(--sun-t) * -8vw), calc(var(--sun-t) * 66vh), 0)
+    scale(calc(1 - var(--sun-t) * 0.14));
+  opacity: clamp(0, 1 - (var(--p) - 0.62) / 0.11, 1);
+}
+
+.sunset-backdrop.sunset-js-fallback .sunset-sun-ember {
+  opacity: clamp(0, (var(--p) - 0.16) / 0.42, 1);
+}
+
+/* ===== Reduced Motion: Serene Static Sunset ===== */
+@media (prefers-reduced-motion: reduce) {
+  .sunset-sun {
+    transform: translate3d(-2vw, 18vh, 0);
+    opacity: 0.95;
+  }
+
+  .sky-golden {
+    opacity: 0.35;
+  }
+
+  .sky-sunset {
+    opacity: 0.85;
+  }
+
+  .sunset-stars {
+    opacity: 0.25;
+  }
+}
+
+@media (forced-colors: active) {
+  .sunset-backdrop {
+    display: none;
+  }
+}

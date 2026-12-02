@@ -1,75 +1,78 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from './Icons';
 
-const CONTACT_LINKS = [
+const EMAIL_PLACEHOLDER = 'your.email@example.com'; // TODO: Replace with your real email
+
+const CONTACT_CHANNELS = [
   {
     label: 'LinkedIn',
-    icon: '💼',
+    handle: 'sameer-kassim',
     url: 'https://www.linkedin.com/in/sameer-kassim-175995384/',
+    icon: LinkedInIcon,
+    external: true,
   },
   {
     label: 'GitHub',
-    icon: '🐙',
+    handle: 'Sameer-187',
     url: 'https://github.com/Sameer-187',
+    icon: GitHubIcon,
+    external: true,
+  },
+  {
+    label: 'Email',
+    handle: 'Sameer',
+    url: 'mailto:kassimsameer187@gmail.com',
+    icon: MailIcon,
+    external: false,
   },
 ];
-
-const EMAIL_PLACEHOLDER = 'your.email@example.com'; // TODO: Replace with your real email
 
 export default function Contact() {
   const [ref, isVisible] = useScrollReveal();
 
   return (
-    <section id="contact" className="section" aria-label="Contact">
+    <section id="contact" className="section contact" tabIndex={-1} aria-label="Contact">
       <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Get in Touch</h2>
-          <p className="section-subtitle">I&apos;d love to hear from you</p>
-        </div>
-
         <div
           ref={ref}
-          className={`contact-content fade-in${isVisible ? ' visible' : ''}`}
+          className={`contact-shell reveal${isVisible ? ' is-visible' : ''}`}
         >
+          <p className="section-kicker">06 — Nightfall</p>
+          <h2 className="contact-heading">
+            The sun sets, and the conversation begins.
+          </h2>
           <p className="contact-description">
-            Whether you have a question, want to collaborate on a project, or
-            just want to say hi — feel free to reach out. I&apos;m always open
-            to learning opportunities and interesting conversations.
+            Whether you have an internship opportunity, a project collaboration,
+            or simply want to say hello — I&apos;d be glad to connect.
           </p>
 
-          <div className="contact-links">
-            {CONTACT_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.url}
-                className="contact-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit my ${link.label} profile`}
-              >
-                <span className="contact-link-icon" aria-hidden="true">
-                  {link.icon}
-                </span>
-                {link.label}
-              </a>
-            ))}
-
-            <a
-              href={`mailto:${EMAIL_PLACEHOLDER}`}
-              className="contact-link"
-              aria-label="Send me an email"
-            >
-              <span className="contact-link-icon" aria-hidden="true">📧</span>
-              Email
-            </a>
-          </div>
-
-          <div className="contact-email-btn">
-            <a
-              href={`mailto:${EMAIL_PLACEHOLDER}`}
-              className="btn btn-primary"
-            >
-              Say Hello 👋
-            </a>
+          <div className="contact-channels">
+            {CONTACT_CHANNELS.map((channel) => {
+              const Icon = channel.icon;
+              return (
+                <a
+                  key={channel.label}
+                  href={channel.url}
+                  className="contact-channel"
+                  target={channel.external ? '_blank' : undefined}
+                  rel={channel.external ? 'noopener noreferrer' : undefined}
+                  aria-label={
+                    channel.external
+                      ? `Visit my ${channel.label} profile`
+                      : 'Send me an email'
+                  }
+                >
+                  <span className="contact-channel-icon">
+                    <Icon />
+                  </span>
+                  <span className="contact-channel-meta">
+                    <span className="contact-channel-label">{channel.label}</span>
+                    <span className="contact-channel-handle">{channel.handle}</span>
+                  </span>
+                  <ArrowUpRightIcon className="contact-channel-arrow" />
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -1,9 +1,9 @@
+import SunsetBackdrop from './components/SunsetBackdrop';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
-import Education from './components/Education';
 import Experience from './components/Experience';
 import Resume from './components/Resume';
 import Contact from './components/Contact';
@@ -13,18 +13,26 @@ import './App.css';
 function App() {
   return (
     <div className="app">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Education />
-        <Experience />
-        <Resume />
-        <Contact />
-      </main>
-      <Footer />
+      <a href="#main-content" className="skip-link visually-hidden">
+        Skip to main content
+      </a>
+
+      {/* Single persistent scroll-driven sunset background shared across all sections */}
+      <SunsetBackdrop />
+
+      <div className="app-foreground">
+        <Navbar />
+        <main id="main-content">
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Resume />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }
