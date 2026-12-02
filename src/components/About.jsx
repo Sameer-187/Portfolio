@@ -40,9 +40,7 @@ export default function About() {
               and develop practical skills.
             </p>
             <p>
-              When I&apos;m not coding, I&apos;m exploring new tools,
-              contributing to projects, and continuously expanding my knowledge
-              in the ever-evolving world of technology.
+              When I&apos;m not coding, i love to play games and play sports like <strong>Cricket, Football, Pickelball</strong> and much more.
             </p>
           </div>
 

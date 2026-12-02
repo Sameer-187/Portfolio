@@ -1,7 +1,10 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from './Icons';
 
-const EMAIL_PLACEHOLDER = 'your.email@example.com'; // TODO: Replace with your real email
+const EMAIL_ADDRESS = 'kassimsameer187@gmail.com';
+const GMAIL_COMPOSE_URL =
+  'https://mail.google.com/mail/?view=cm&fs=1&to=kassimsameer187@gmail.com';
+const MAILTO_FALLBACK_URL = `mailto:${EMAIL_ADDRESS}`;
 
 const CONTACT_CHANNELS = [
   {
@@ -10,6 +13,7 @@ const CONTACT_CHANNELS = [
     url: 'https://www.linkedin.com/in/sameer-kassim-175995384/',
     icon: LinkedInIcon,
     external: true,
+    ariaLabel: 'Visit my LinkedIn profile',
   },
   {
     label: 'GitHub',
@@ -17,13 +21,15 @@ const CONTACT_CHANNELS = [
     url: 'https://github.com/Sameer-187',
     icon: GitHubIcon,
     external: true,
+    ariaLabel: 'Visit my GitHub profile',
   },
   {
     label: 'Email',
-    handle: 'Sameer',
-    url: 'mailto:kassimsameer187@gmail.com',
+    handle: 'kassimsameer187',
+    url: GMAIL_COMPOSE_URL,
     icon: MailIcon,
-    external: false,
+    external: true,
+    ariaLabel: `Compose an email to ${EMAIL_ADDRESS} in Gmail`,
   },
 ];
 
@@ -56,11 +62,7 @@ export default function Contact() {
                   className="contact-channel"
                   target={channel.external ? '_blank' : undefined}
                   rel={channel.external ? 'noopener noreferrer' : undefined}
-                  aria-label={
-                    channel.external
-                      ? `Visit my ${channel.label} profile`
-                      : 'Send me an email'
-                  }
+                  aria-label={channel.ariaLabel}
                 >
                   <span className="contact-channel-icon">
                     <Icon />
@@ -74,6 +76,18 @@ export default function Contact() {
               );
             })}
           </div>
+
+          <p className="contact-fallback">
+            Don&apos;t use Gmail?{' '}
+            <a
+              href={MAILTO_FALLBACK_URL}
+              className="contact-fallback-link"
+              aria-label={`Open your default email app to write to ${EMAIL_ADDRESS}`}
+            >
+              Open in your default email app
+            </a>
+            .
+          </p>
         </div>
       </div>
     </section>

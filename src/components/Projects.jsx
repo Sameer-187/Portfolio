@@ -25,7 +25,7 @@ const PROJECTS = [
     description:
       'A food traceability platform that tracks products from farm to market, ensuring transparency, authenticity, and accountability throughout the supply chain.',
     tags: ['Mobile App', 'Health', 'Tracking'],
-    github: null, // TODO: Add TraceBite repository URL when public
+    github: 'https://github.com/Sameer-187/Tracebite-food-transparency',
     demo: null,
     accent: 'var(--warm-coral)',
     span: 'narrow',
@@ -39,7 +39,7 @@ const PROJECTS = [
     description:
       'This responsive developer portfolio built with React.js and Vite, designed for static deployment on AWS S3 and CloudFront.',
     tags: ['React.js', 'Vite', 'AWS S3', 'CloudFront'],
-    github: 'https://github.com/Sameer-187',
+    github: 'https://github.com/Sameer-187/Portfolio',
     demo: null,
     accent: 'var(--sunset-orange)',
     span: 'narrow',

@@ -3,6 +3,13 @@ import { ArrowUpRightIcon, DownloadIcon, GitHubIcon, LinkedInIcon } from './Icon
 const RESUME_PDF_PATH = '/Sameer_Kassim_Resume.pdf';
 const RESUME_FILENAME = 'Sameer_Kassim_Resume.pdf';
 
+// Resolves src/assets/profile.(png|jpg|jpeg|webp) automatically once provided without breaking build
+const profileModules = import.meta.glob(
+  '../assets/profile.{png,jpg,jpeg,webp}',
+  { eager: true, import: 'default' }
+);
+const PROFILE_IMAGE = Object.values(profileModules)[0] || null;
+
 export default function Hero() {
   return (
     <section id="hero" className="hero" tabIndex={-1} aria-label="Introduction">
@@ -59,6 +66,32 @@ export default function Hero() {
               <GitHubIcon />
               <span>GitHub</span>
             </a>
+          </div>
+        </div>
+
+        <div className="hero-portrait-wrap">
+          <div className="hero-portrait-aura" aria-hidden="true" />
+          <div className="hero-portrait-frame">
+            {PROFILE_IMAGE ? (
+              <img
+                src={PROFILE_IMAGE}
+                alt="Sameer S"
+                width="320"
+                height="320"
+                fetchPriority="high"
+                decoding="async"
+                className="hero-portrait-img"
+              />
+            ) : (
+              <div
+                className="hero-portrait-placeholder"
+                role="img"
+                aria-label="Profile portrait placeholder for Sameer S"
+              >
+                <span className="portrait-initials">SS</span>
+                <span className="portrait-hint">src/assets/profile.png</span>
+              </div>
+            )}
           </div>
         </div>
       </div>

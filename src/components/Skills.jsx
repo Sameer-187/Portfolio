@@ -1,4 +1,5 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import SkillOrbit from './SkillOrbit';
 
 const SKILL_GROUPS = [
   {
@@ -8,6 +9,7 @@ const SKILL_GROUPS = [
     items: [
       { name: 'Python', level: 'Intermediate', steps: 2 },
       { name: 'C', level: 'Beginner', steps: 1 },
+      { name: 'Java', level: 'NPTEL Certified', steps: 1 },
     ],
   },
   {
@@ -15,8 +17,8 @@ const SKILL_GROUPS = [
     title: 'Web Development',
     subtitle: 'Interfaces & client architecture',
     items: [
-      { name: 'HTML' },
-      { name: 'CSS' },
+      { name: 'HTML5' },
+      { name: 'CSS3' },
       { name: 'JavaScript' },
       { name: 'React.js' },
     ],
@@ -55,43 +57,47 @@ export default function Skills() {
 
         <div
           ref={ref}
-          className={`skills-editorial reveal${isVisible ? ' is-visible' : ''}`}
+          className={`skills-showcase reveal${isVisible ? ' is-visible' : ''}`}
         >
-          {SKILL_GROUPS.map((group) => (
-            <div key={group.title} className="skill-band">
-              <div className="skill-band-meta">
-                <span className="skill-band-index">{group.index}</span>
-                <div>
-                  <h3 className="skill-band-title">{group.title}</h3>
-                  <p className="skill-band-subtitle">{group.subtitle}</p>
-                </div>
-              </div>
+          <SkillOrbit />
 
-              <ul className="skill-band-items">
-                {group.items.map((item) => (
-                  <li key={item.name} className="skill-entry">
-                    <span className="skill-entry-name">{item.name}</span>
-                    {item.level && (
-                      <span className="skill-proficiency">
-                        <span className="skill-level-text">{item.level}</span>
-                        <span
-                          className="skill-bars"
-                          aria-hidden="true"
-                        >
-                          {[1, 2, 3].map((step) => (
-                            <span
-                              key={step}
-                              className={`skill-bar${step <= item.steps ? ' filled' : ''}`}
-                            />
-                          ))}
+          <div className="skills-editorial">
+            {SKILL_GROUPS.map((group) => (
+              <div key={group.title} className="skill-band">
+                <div className="skill-band-meta">
+                  <span className="skill-band-index">{group.index}</span>
+                  <div>
+                    <h3 className="skill-band-title">{group.title}</h3>
+                    <p className="skill-band-subtitle">{group.subtitle}</p>
+                  </div>
+                </div>
+
+                <ul className="skill-band-items">
+                  {group.items.map((item) => (
+                    <li key={item.name} className="skill-entry">
+                      <span className="skill-entry-name">{item.name}</span>
+                      {item.level && (
+                        <span className="skill-proficiency">
+                          <span className="skill-level-text">{item.level}</span>
+                          <span
+                            className="skill-bars"
+                            aria-hidden="true"
+                          >
+                            {[1, 2, 3].map((step) => (
+                              <span
+                                key={step}
+                                className={`skill-bar${step <= item.steps ? ' filled' : ''}`}
+                              />
+                            ))}
+                          </span>
                         </span>
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
